@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Agrinho - Agro Forte e Sustentável</title>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+body{
+margin:0;
+font-family:Arial, sans-serif;
+background:linear-gradient(135deg,#e9f5ee,#f4f7f5);
+color:#1b1b1b;
+overflow-x:hidden;
+}
+
+/* topo */
+header{
+background:linear-gradient(90deg,#1f6b3a,#2e8b57);
+color:white;
+text-align:center;
+padding:25px;
+box-shadow:0 4px 20px rgba(0,0,0,0.2);
+}
+
+nav a{
+color:white;
+margin:10px;
+text-decoration:none;
+font-weight:bold;
+}
+
+/* hero */
+.hero{
+display:flex;
+gap:20px;
+padding:25px;
+margin:20px;
+background:white;
+border-radius:15px;
+box-shadow:0 5px 20px rgba(0,0,0,0.1);
+}
+
+.hero img{
+width:50%;
+border-radius:15px;
+}
+
+.hero div{
+width:50%;
+}
+
+/* cards */
+.cards{
+display:flex;
+gap:20px;
+justify-content:center;
+padding:20px;
+flex-wrap:wrap;
+}
+
+.card{
+background:white;
+padding:15px;
+border-radius:15px;
+box-shadow:0 5px 15px rgba(0,0,0,0.1);
+width:28%;
+min-width:250px;
+text-align:center;
+transition:0.3s;
+}
+
+.card:hover{
+transform:translateY(-8px);
+box-shadow:0 10px 25px rgba(0,0,0,0.15);
+}
+
+/* info */
+.info{
+display:flex;
+justify-content:space-around;
+flex-wrap:wrap;
+padding:20px;
+}
+
+.info div{
+background:white;
+padding:15px;
+margin:10px;
+border-radius:12px;
+box-shadow:0 5px 15px rgba(0,0,0,0.1);
+width:220px;
+text-align:center;
+}
+
+/* box */
+.box{
+background:white;
+margin:20px;
+padding:20px;
+border-radius:15px;
+box-shadow:0 5px 20px rgba(0,0,0,0.1);
+text-align:center;
+}
+
+/* mapa fake estilizado */
+.map{
+background:#dff3e3;
+padding:20px;
+border-radius:15px;
+margin:20px;
+text-align:center;
+border:2px dashed #1f6b3a;
+}
+
+/* footer */
+footer{
+background:#1f6b3a;
+color:white;
+text-align:center;
+padding:20px;
+margin-top:20px;
+}
+
+/* destaque */
+h2{
+color:#1f6b3a;
+}
+</style>
+
+</head>
+
+<body>
+
+<header>
+<h1>🌱 Agro Forte, Futuro Sustentável</h1>
+<p>Equilíbrio entre produção e meio ambiente</p>
+</header>
+
+<section class="hero">
+
+<img src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6">
+
+<div>
+<h2>Produção com responsabilidade</h2>
+<p>
+A agricultura de Mariópolis cresce com tecnologia,
+mas respeitando o meio ambiente e garantindo futuro sustentável.
+</p>
+</div>
+
+</section>
+
+<!-- INFO LOCAL -->
+<section class="info">
+
+<div>
+<h3>🏙 Mariópolis-PR</h3>
+<p>Região agrícola do sudoeste do Paraná</p>
+</div>
+
+<div>
+<h3>🌾 Produção</h3>
+<p>Soja, milho e trigo</p>
+</div>
+
+<div>
+<h3>🚜 Tecnologia</h3>
+<p>Máquinas modernas e agricultura de precisão</p>
+</div>
+
+<div>
+<h3>🌱 Sustentabilidade</h3>
+<p>Uso consciente da água e do solo</p>
+</div>
+
+</section>
+
+<!-- ECONOMIA -->
+<section class="cards">
+
+<div class="card">
+<h3>💵 Dólar</h3>
+<p id="usd">carregando...</p>
+</div>
+
+<div class="card">
+<h3>💶 Euro</h3>
+<p id="eur">carregando...</p>
+</div>
+
+<div class="card">
+<h3>🌦 Clima</h3>
+<p id="weather">carregando...</p>
+</div>
+
+</section>
+
+<!-- MAPA -->
+<section class="map">
+<h2>🗺️ Localização de Mariópolis</h2>
+<p>Município do Paraná com forte produção agrícola e cooperativa ativa.</p>
+</section>
+
+<!-- GRÁFICO -->
+<section class="box">
+
+<h2>📊 Equilíbrio entre produção e meio ambiente</h2>
+
+<canvas id="grafico"></canvas>
+
+</section>
+
+<footer>
+<p>Projeto Agrinho • Agro Forte e Sustentável • Mariópolis-PR</p>
+</footer>
+
+<script>
+
+// 💵 COTAÇÃO
+async function moedas(){
+try{
+const r = await fetch("https://economia.awesomeapi.com.br/json/last/USD-BRL,EUR-BRL");
+const d = await r.json();
+
+document.getElementById("usd").innerText =
+"R$ " + Number(d.USDBRL.bid).toFixed(2);
+
+document.getElementById("eur").innerText =
+"R$ " + Number(d.EURBRL.bid).toFixed(2);
+
+}catch{
+document.getElementById("usd").innerText = "indisponível";
+}
+}
+moedas();
+
+// 🌦 CLIMA (simulado realista)
+document.getElementById("weather").innerText =
+"Parcialmente nublado • 22°C • Mariópolis-PR";
+
+// 📊 GRÁFICO
+new Chart(document.getElementById("grafico"), {
+type:"bar",
+data:{
+labels:["Produção","Meio Ambiente","Sustentabilidade"],
+datasets:[{
+label:"Índice do Agro Sustentável",
+data:[85,90,88],
+backgroundColor:["#1f6b3a","#2e8b57","#66bb6a"]
+}]
+}
+});
+
+</script>
+
+</body>
+</html>
